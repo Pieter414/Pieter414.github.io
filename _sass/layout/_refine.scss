@@ -1,0 +1,173 @@
+/* ==========================================================================
+   REFINE: centered layout, calmer typography, news timeline, project list
+   Loaded last so it overrides the theme defaults above.
+   ========================================================================== */
+
+$refine-max-width     : 1060px;
+$refine-sidebar-width : 210px;
+$refine-gutter        : 60px;
+$refine-measure       : 700px;
+
+/* Center the sidebar + content as one group, and line the header up with it */
+@include breakpoint($large) {
+  #main,
+  .masthead__inner-wrap {
+    max-width: $refine-max-width;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sidebar {
+    width: $refine-sidebar-width;
+    max-width: $refine-sidebar-width;
+  }
+
+  .page,
+  .archive {
+    display: flow-root; // contain inner clears so content sits beside the floated sidebar (925-1024px)
+    float: none;
+    width: auto;
+    max-width: $refine-measure;
+    margin-left: $refine-sidebar-width + $refine-gutter;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Body text */
+.page__content,
+.archive {
+  font-size: 17px;
+  line-height: 1.7;
+
+  > p {
+    opacity: 0.92;
+  }
+
+  li {
+    margin-bottom: 0.35em;
+  }
+}
+
+/* Section headings: small uppercase labels */
+.page__content h2,
+.archive h2 {
+  margin: 2.6em 0 1em;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* News: date column + text */
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 1em;
+    margin-bottom: 0.6em;
+
+    @include breakpoint(max-width $small) {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 0.9em;
+    }
+  }
+}
+
+.news__date {
+  padding-top: 0.1em;
+  font-size: 0.9em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+/* Project list */
+.page__content,
+.archive {
+  .list__item .archive__item {
+    padding: 1.1em 0;
+    border-top: 1px solid var(--global-border-color);
+  }
+
+  .list__item:first-of-type .archive__item {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .archive__item-title {
+    margin: 0 0 0.25em;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+
+  .archive__item .page__meta {
+    margin: 0 0 0.5em;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+    opacity: 0.6;
+  }
+
+  .archive__item-excerpt {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    opacity: 0.85;
+
+    a {
+      margin-left: 0.3em;
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &::after {
+        content: " \2197";
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* Sidebar: plain avatar, one muted icon color */
+.sidebar {
+  .author__avatar img {
+    max-width: 150px;
+    padding: 0;
+    border: none;
+  }
+
+  .author__bio {
+    opacity: 0.7;
+  }
+
+  .author__urls {
+    a {
+      opacity: 0.85;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    .fa,
+    .fas,
+    .fab,
+    .far,
+    .ai {
+      width: 1.1em;
+      color: inherit !important;
+      text-align: center;
+      opacity: 0.7;
+    }
+  }
+}

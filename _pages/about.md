@@ -21,12 +21,7 @@ Outside the lab I'm a data scientist at the [Basic Computing Community (BCC)](ht
 
 ## News
 
-- **Sep 2026**: Our training-free subtitle translation system placed 3rd (Indonesian) and 5th (English) at WMT26. Accepted as poster presentation.
-- **Sep 2026**: Teaching assistant for Neural Networks (CIF65318).
-- **Jul 2026**: Joined RAINS as an AI & full-stack engineer.
-- **May 2026**: [*Does Language Shift Break Medical Vision-Language Models?*](https://arxiv.org/abs/2606.03693) accepted at the CVPR 2026 MMFM-BIOMED Workshop for poster presentation.
-- **Dec 2025**: Released [KomdigiUB-8B-Instruct-PRD2](https://huggingface.co/aitfindonesia/KomdigiUB-8B-Instruct-PRD2) on Hugging Face.
-- **Oct 2025**: Became Lead Coordinator of research assistants at the Intelligent System Laboratory.
+{% include news.html %}
 
 ## Selected projects
 
