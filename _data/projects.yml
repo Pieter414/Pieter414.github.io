@@ -11,6 +11,8 @@
   links:
     - name: paper
       url: https://arxiv.org/abs/2606.03693
+    - name: dataset
+      url: https://huggingface.co/datasets/Lab-IS/IndoRad-VQA
   selected: true
 
 - title: "~RUPIAH at WMT26: Training-Free Context-Aware Subtitle Translation with QE Selection"
@@ -22,6 +24,8 @@
   links:
     - name: paper
       url: https://aclanthology.org/2026.wmt-main.206/
+    - name: code
+      url: https://github.com/rupiah-2027/-rupiah-training-free-video-translation-subtitle
   selected: true
 
 - title: "KomdigiUB-8B-Instruct-PRD2"
@@ -44,7 +48,7 @@
   links:
     - name: paper
       url: https://ieeexplore.ieee.org/document/11792417/
-  selected: true
+  selected: false
 
 - title: "AI-Generated Video Detection"
   date: May 2026

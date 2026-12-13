@@ -81,6 +81,11 @@ $refine-measure       : 700px;
   }
 }
 
+.earlier-news summary {
+  cursor: pointer;
+  padding: 0.5em 0;
+}
+
 .news__date {
   padding-top: 0.1em;
   font-size: 0.9em;

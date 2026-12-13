@@ -4,8 +4,8 @@ main:
   - title: "Projects"
     url: /projects/
 
-  - title: "Publications"
-    url: /publications/
+  - title: "Publications ↗"
+    url: https://scholar.google.com/citations?user=oSXyhJEAAAAJ
 
   - title: "CV"
     url: /cv/

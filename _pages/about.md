@@ -14,13 +14,21 @@ Alongside my research, I work part-time as an AI engineer at RAINS, building too
 
 **I'm especially interested in research opportunities in multilingual NLP and multimodal AI.** I also welcome industry internships in machine learning and data science. [Email me](mailto:pieterchristyan7@gmail.com).
 
-## News
-
-{% include news.html %}
-
-## Selected projects
+## Selected Research
 
 {% assign selected = site.data.projects | where: "selected", true %}
 {% include projects.html projects=selected %}
 
 [All projects →](/projects/) · [Publications on Google Scholar →](https://scholar.google.com/citations?user=oSXyhJEAAAAJ)
+
+## Recent News
+
+{% assign news_limit = 10 %}
+{% include news.html limit=news_limit %}
+
+{% if site.data.news.size > news_limit %}
+<details class="earlier-news">
+  <summary>Show earlier news ({{ site.data.news.size | minus: news_limit }})</summary>
+  {% include news.html offset=news_limit %}
+</details>
+{% endif %}
