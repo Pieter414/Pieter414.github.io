@@ -234,6 +234,18 @@
       }
     }
 
+    @media (max-width: 25em) {
+      .masthead__menu-item--lg {
+        padding-right: 0;
+
+        a {
+          max-width: calc(100vw - 9rem);
+          margin-right: 0;
+          font-size: 0.94rem;
+        }
+      }
+    }
+
     a {
       position: relative;
 

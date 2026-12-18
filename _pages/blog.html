@@ -1,0 +1,27 @@
+---
+layout: archive
+title: "Blog"
+permalink: /blog/
+author_profile: true
+published: false
+excerpt: "Research notes on measuring what PII redaction leaves visible in Indonesian and Javanese."
+---
+
+{% assign notes = site.pages | where: "layout", "research-note" | sort: "part" %}
+<div class="research-blog">
+  <h2>Indonesian PII redaction</h2>
+  <p>A support analyst needs to understand why a parcel went missing. How much of the customer’s message can we show them without exposing their identity?</p>
+  <div class="research-blog__list">
+    {% for post in notes %}
+      <div class="list__item">
+        <article class="archive__item">
+          <h3 class="archive__item-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p class="page__meta">
+            {% if post.published == false %}Draft · {% endif %}Part {{ post.part }} · {{ post.note_date }} · <span>{% include read-time.html %}</span>
+          </p>
+          <p class="archive__item-excerpt">{{ post.excerpt | escape }}</p>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+</div>

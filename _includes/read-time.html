@@ -1,4 +1,6 @@
-{% if post.read_time %}
+{% if post.reading_words or page.reading_words %}
+  {% assign words = post.reading_words | default: page.reading_words %}
+{% elsif post.read_time %}
   {% assign words = post.content | strip_html | number_of_words %}
 {% elsif page.read_time %}
   {% assign words = page.content | strip_html | number_of_words %}

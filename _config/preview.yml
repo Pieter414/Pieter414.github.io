@@ -1,0 +1,3 @@
+# Local review only: bundle exec jekyll serve --config _config.yml,_config/preview.yml
+url: ""
+unpublished: true
