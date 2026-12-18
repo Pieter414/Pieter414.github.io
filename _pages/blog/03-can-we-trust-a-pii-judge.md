@@ -2,10 +2,9 @@
 layout: "research-note"
 title: "Two judges agree. What did they both miss?"
 permalink: "/blog/can-we-trust-a-pii-judge/"
-author_profile: true
+series: indonesian-pii
 read_time: true
 reading_words: 1488
-published: false
 part: 3
 note_date: "18 December 2026"
 scope: "Methods draft. Independent human review is pending. The worked example uses invented decisions."

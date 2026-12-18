@@ -2,10 +2,9 @@
 layout: "research-note"
 title: "What do Indonesian PII benchmarks actually measure?"
 permalink: "/blog/indonesian-pii-benchmarks/"
-author_profile: true
+series: indonesian-pii
 read_time: true
 reading_words: 2081
-published: false
 part: 1
 note_date: "18 December 2026"
 scope: "Literature review and proposed experiment"

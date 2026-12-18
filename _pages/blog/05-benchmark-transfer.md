@@ -2,10 +2,9 @@
 layout: "research-note"
 title: "Can a benchmark tell me how much a bilingual support desk will leak?"
 permalink: "/blog/benchmark-transfer/"
-author_profile: true
+series: indonesian-pii
 read_time: true
 reading_words: 1663
-published: false
 part: 5
 note_date: "18 December 2026"
 scope: "Methods draft. The comparison below uses hypothetical counts. Transfer from IndoPII-Bench has not been measured."

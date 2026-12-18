@@ -1,32 +1,49 @@
 ---
-layout: single
+layout: default
 ---
-{% assign notes = site.pages | where: "layout", "research-note" | sort: "part" %}
-{% for note in notes %}
-  {% if note.url == page.url %}
-    {% assign next_note = notes[forloop.index] %}
-    {% break %}
-  {% endif %}
-  {% assign previous_note = note %}
-{% endfor %}
-<div class="research-note">
-  <p class="research-note__meta">
-    <a href="{{ '/blog/' | relative_url }}">Indonesian PII redaction</a>
-    · Part {{ page.part }} of {{ notes.size }} · <span>{{ page.note_date }}</span>
-    {% if page.published == false %} · Draft{% endif %}
-  </p>
-  <p class="research-note__status"><em>{{ page.scope | escape }}</em></p>
-  {{ content | replace: '<th>', '<th scope="col">' | replace: '<th style=', '<th scope="col" style=' }}
+{% if page.series %}
+  {% assign series = site.data.series | where: "id", page.series | first %}
+  {% assign parts = site.pages | where: "layout", "research-note" | where: "series", page.series | sort: "part" %}
+{% endif %}
+<main id="main" class="notebook research-note">
+  <article>
+    <header>
+      <a href="{{ '/blog/' | relative_url }}">← Research Notebook</a>
+      {% if series %}
+        <p class="eyebrow">{{ series.title | escape }} · Part {{ page.part }} of {{ parts.size }}</p>
+      {% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      <p class="note-meta">
+        {% if page.published == false %}Draft · {% endif %}{{ site.title | escape }} · {{ page.note_date }} · {% include read-time.html %}
+      </p>
+    </header>
+    {% if series %}
+      <nav class="part-links" aria-label="Articles in this series">
+        {% for note in parts %}
+          {% if note.url == page.url %}
+            {% assign next_note = parts[forloop.index] %}
+            {% unless forloop.first %}
+              {% assign previous_index = forloop.index0 | minus: 1 %}
+              {% assign previous_note = parts[previous_index] %}
+            {% endunless %}
+          {% endif %}
+          <a href="{{ note.url | relative_url }}" aria-label="Part {{ note.part }}: {{ note.title | escape }}" title="{{ note.title | escape }}"{% if note.url == page.url %} aria-current="page"{% endif %}>{{ note.part }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if page.scope %}<p class="note-scope">{{ page.scope | escape }}</p>{% endif %}
+    {{ content | replace: '<th>', '<th scope="col">' | replace: '<th style=', '<th scope="col" style=' }}
+  </article>
   <nav class="research-note__nav" aria-label="Research notes">
     {% if previous_note %}
       <a rel="prev" href="{{ previous_note.url | relative_url }}"><span>← Previous</span>{{ previous_note.title | escape }}</a>
     {% else %}
-      <a href="{{ '/blog/' | relative_url }}"><span>← Blog</span>All research notes</a>
+      <a href="{{ '/blog/' | relative_url }}">← All research notes</a>
     {% endif %}
     {% if next_note %}
       <a rel="next" href="{{ next_note.url | relative_url }}"><span>Next →</span>{{ next_note.title | escape }}</a>
-    {% else %}
-      <a href="{{ '/blog/' | relative_url }}"><span>Blog →</span>All research notes</a>
+    {% elsif previous_note %}
+      <a href="{{ '/blog/' | relative_url }}">All research notes →</a>
     {% endif %}
   </nav>
-</div>
+</main>

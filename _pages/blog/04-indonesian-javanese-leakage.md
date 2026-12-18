@@ -2,10 +2,9 @@
 layout: "research-note"
 title: "Did switching to Javanese expose the name?"
 permalink: "/blog/indonesian-javanese-leakage/"
-author_profile: true
+series: indonesian-pii
 read_time: true
 reading_words: 1630
-published: false
 part: 4
 note_date: "18 December 2026"
 scope: "Study design. The sentences and counts are fictional. No bilingual validation or detector measurements have been completed for this comparison."

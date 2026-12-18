@@ -4,6 +4,9 @@ main:
   - title: "Projects"
     url: /projects/
 
+  - title: "Blog"
+    url: /blog/
+
   - title: "Publications ↗"
     url: https://scholar.google.com/citations?user=oSXyhJEAAAAJ
 

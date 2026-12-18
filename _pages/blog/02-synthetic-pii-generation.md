@@ -2,10 +2,9 @@
 layout: "research-note"
 title: "Did the synthetic message keep the right name?"
 permalink: "/blog/synthetic-pii-generation/"
-author_profile: true
+series: indonesian-pii
 read_time: true
 reading_words: 1631
-published: false
 part: 2
 note_date: "18 December 2026"
 scope: "Methods draft. All Indonesian examples are invented."

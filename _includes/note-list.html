@@ -1,0 +1,16 @@
+<ol class="note-list{% if include.numbered %} timeline{% endif %}">
+  {% for post in include.notes %}
+    <li>
+      {% if include.numbered %}
+        <span class="part-number">{% if post.part < 10 %}0{% endif %}{{ post.part }}</span>
+      {% endif %}
+      <article>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.excerpt | escape }}</p>
+        <p class="note-meta">
+          {% if post.published == false %}Draft · {% endif %}{{ post.note_date }} · {% include read-time.html %}
+        </p>
+      </article>
+    </li>
+  {% endfor %}
+</ol>
