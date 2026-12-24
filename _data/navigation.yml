@@ -2,7 +2,7 @@
 
 main:
   - title: "Research"
-    url: /#selected-research
+    url: /research/
 
   - title: "Publications ↗"
     url: https://scholar.google.com/citations?user=oSXyhJEAAAAJ

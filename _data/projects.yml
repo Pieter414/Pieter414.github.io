@@ -1,14 +1,39 @@
 # One entry per project, shown in this order. `selected: true` also shows it on the home page.
 # Fields: title, date, credit (optional role and venue), tools, blurb (Markdown), links (name/url), selected.
 
-- title: "Does Language Shift Break Medical Vision-Language Models? An Indonesian Radiology VQA Case Study"
+- title: "Does Language Shift Break Medical Vision-Language Models? Indonesian Radiology Visual Question Answering Case Study"
   date: May 2026
   credit: First author · MMFM-BIOMED Workshop at CVPR 2026
   tools: PyTorch, Transformers, vLLM
   blurb: >-
     We adapted VQA-RAD into Indonesian and compared model answers to the same radiology questions in English and Indonesian.
+  finding: >-
     The accuracy gap fell from 25.27 to 8.07 percentage points when we counted equivalent answers such as “yes” and “iya” as matches.
     We also found cases where models reversed yes/no answers or confused left and right.
+  case_study:
+    id: indorad-vqa
+    name: IndoRad-VQA
+    topic: Cross-lingual robustness
+    question: How much of the gap between English and Indonesian comes from how we score an answer?
+    contribution: I published the Indonesian adaptation of VQA-RAD on Hugging Face and maintained the dataset files and documentation.
+    method: >-
+      We paired 2,248 radiology questions with their Indonesian translations, keeping the image fixed.
+      We evaluated general, Southeast Asian multilingual and medical vision-language models.
+      We measured accuracy by exact match and again after mapping equivalent terms with a bilingual dictionary.
+    scores:
+      - {metric: Strict accuracy, en: "45.09", id: "19.82", gap: "25.27"}
+      - {metric: Normalized accuracy, en: "45.25", id: "37.18", gap: "8.07"}
+      - {metric: Tokenized F1, en: "49.20", id: "40.66", gap: "8.54"}
+      - {metric: BERTScore, en: "53.85", id: "43.63", gap: "10.21"}
+    score_note: Table 3 reports a BERTScore gap of 10.21. Subtracting the displayed scores gives 10.22.
+    source: https://arxiv.org/html/2606.03693v1#S3.T3
+    limitation: >-
+      The study used one dataset and one translation pipeline. The remaining gap could reflect translation choices, visual reasoning errors or differences in how the models process each language.
+    next: When a model switches from “yes” to “no” across languages, where in its computation does the preference change?
+    publication:
+      authors: Pieter Christy Yan Yudhistira, Dzaki Rafif Malik and Novanto Yudistira
+      venue: Accepted at the MMFM-BIOMED Workshop at CVPR 2026
+      pdf: https://arxiv.org/pdf/2606.03693
   links:
     - name: paper
       url: https://arxiv.org/abs/2606.03693
@@ -21,8 +46,27 @@
   credit: First author · WMT 2026
   tools: Hy-MT2-7B, CometKiwi
   blurb: >-
-    We used dialogue history and an episode glossary to translate Chinese subtitles into Indonesian and English.
-    We ranked candidate translations with CometKiwi. In the preliminary shared task evaluation, our system placed third of four for Indonesian and fifth of eight for English.
+    We translated Chinese subtitles into Indonesian and English using two pipelines. Both used dialogue history; one also used an episode glossary and CometKiwi to rank translations.
+  finding: In the preliminary shared task evaluation, our combined submission placed third of four for Indonesian and fifth of eight for English.
+  case_study:
+    id: wmt26
+    name: WMT26
+    topic: Context-aware subtitle translation
+    question: How can a subtitle translator keep a character’s name consistent when each line is translated separately?
+    contribution: I built tools to generate glossaries, check subtitle submissions and reproduce the organizers’ preliminary results from their published scores.
+    method: >-
+      We prompted Hy-MT2-7B with earlier Chinese lines and their translations. One pipeline produced a single translation for each line.
+      The other added an episode glossary, sampled at six temperatures and used CometKiwi to rank the candidates without a reference translation.
+    analysis: >-
+      The organizers evaluated 100 videos per target language. Accuracy and fidelity showed the largest gap to the leading system.
+    limitation: The glossary pipeline supplied 19 Indonesian videos and 20 English videos. Because the pipelines handled different videos, the rankings cannot isolate the effect of the glossary or reranking.
+    evidence: https://github.com/rupiah-2027/-rupiah-training-free-video-translation-subtitle/blob/54ae0ecda3f07b3c014b4f2e7f544ae77927fd5c/docs/submission.md
+    next: When earlier dialogue and the glossary disagree, which source does the model use to translate a name?
+    publication:
+      authors: Pieter Christy Yan Yudhistira, Sayyidah Fatimah Azzahra, Dzaki Rafif Malik and Tirana Noor Fatyanosa
+      venue: Proceedings of the Eleventh Conference on Machine Translation, 2026, pp. 2623–2630
+      doi: 10.18653/2026.wmt-main.206
+      pdf: https://aclanthology.org/2026.wmt-main.206.pdf
   links:
     - name: paper
       url: https://aclanthology.org/2026.wmt-main.206/
@@ -37,6 +81,18 @@
   blurb: >-
     At AI Talent Factory, I built reusable supervised fine-tuning pipelines and instruction-tuned KomdigiUB-8B-Base for Indonesian legal compliance and digital risk monitoring.
     We generated synthetic instructions with Gemini and filtered them with an LLM judge.
+  case_study:
+    id: komdigiub
+    name: KomdigiUB
+    topic: Indonesian LLM post-training
+    question: How can we adapt an Indonesian base model to follow instructions about legal compliance and digital risk?
+    contribution: I built reusable supervised fine-tuning pipelines and instruction-tuned KomdigiUB-8B-Base as part of AI Talent Factory.
+    method: >-
+      We generated Indonesian instruction examples with Gemini and used a language model to filter them before training.
+      We used LoRA to train a small set of adapter weights while keeping the base weights fixed.
+    limitation: The public model card lacks a baseline and evaluation protocol, so I cannot quantify the improvement in instruction following from the release alone.
+    next: Does instruction tuning change how the model represents an Indonesian request, or mainly how it formats the response?
+  finding: Our team released KomdigiUB-8B-Instruct-PRD2 on Hugging Face.
   links:
     - name: model
       url: https://huggingface.co/aitf-komdigi/KomdigiUB-8B-Instruct-PRD2

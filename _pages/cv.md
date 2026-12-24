@@ -45,7 +45,7 @@ redirect_from:
 
 ## Research & projects
 
-See [Projects](/projects/) and [Google Scholar](https://scholar.google.com/citations?user=oSXyhJEAAAAJ).
+See my [research portfolio](/research/) for methods, results and my role in each study. [All projects](/projects/) · [Google Scholar]({{ site.author.googlescholar }})
 
 ## Awards
 

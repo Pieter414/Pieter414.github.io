@@ -12,7 +12,7 @@ I'm a final-year Computer Science student at [Brawijaya University](https://ub.a
 
 I want to use **mechanistic interpretability** to study which parts of a language model cause its answer to change when a question is translated.
 
-[CV](/cv/) · [Google Scholar]({{ site.author.googlescholar }}) · [GitHub](https://github.com/{{ site.author.github }}) · [Email](mailto:{{ site.author.email }})
+[Research portfolio](/research/) · [CV](/cv/) · [Google Scholar]({{ site.author.googlescholar }}) · [GitHub](https://github.com/{{ site.author.github }}) · [Email](mailto:{{ site.author.email }})
 
 ## Selected Research
 

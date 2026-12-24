@@ -6,6 +6,7 @@ series: indonesian-pii
 read_time: true
 reading_words: 2081
 part: 1
+portfolio: true
 note_date: "18 December 2026"
 scope: "Literature review and proposed experiment"
 excerpt: "Two published scores rank the same detectors in opposite orders. Which score answers the analyst's question?"
