@@ -1,13 +1,14 @@
 # One entry per project, shown in this order. `selected: true` also shows it on the home page.
-# Fields: title, date, tools, blurb (Markdown), links (name/url), selected.
+# Fields: title, date, credit (optional role and venue), tools, blurb (Markdown), links (name/url), selected.
 
 - title: "Does Language Shift Break Medical Vision-Language Models? An Indonesian Radiology VQA Case Study"
   date: May 2026
+  credit: First author · MMFM-BIOMED Workshop at CVPR 2026
   tools: PyTorch, Transformers, vLLM
   blurb: >-
-    Built an Indonesian version of VQA-RAD and benchmarked general, multilingual and medical VLMs on English vs. Bahasa Indonesia prompts.
-    Accuracy drops 8–25% in Indonesian, with systematic errors such as yes/no flips, left/right mix-ups and answers in the wrong language.
-    Accepted at the CVPR 2026 MMFM-BIOMED Workshop.
+    We adapted VQA-RAD into Indonesian and compared model answers to the same radiology questions in English and Indonesian.
+    The accuracy gap fell from 25.27 to 8.07 percentage points when we counted equivalent answers such as “yes” and “iya” as matches.
+    We also found cases where models reversed yes/no answers or confused left and right.
   links:
     - name: paper
       url: https://arxiv.org/abs/2606.03693
@@ -15,12 +16,13 @@
       url: https://huggingface.co/datasets/Lab-IS/IndoRad-VQA
   selected: true
 
-- title: "~RUPIAH at WMT26: Training-Free Context-Aware Subtitle Translation with QE Selection"
+- title: "~rupiah at WMT26: Training-Free Context-Aware Subtitle Translation with QE Selection"
   date: Sep 2026
-  tools: HyMT-7B, LLM
+  credit: First author · WMT 2026
+  tools: Hy-MT2-7B, CometKiwi
   blurb: >-
-    A training-free subtitle translation pipeline that adds dialogue history and terminology to the prompt, generates diverse candidates,
-    filters off-target outputs and reranks with quality estimation. Placed 3rd (Indonesian) and 5th (English). Published at WMT 2026.
+    We used dialogue history and an episode glossary to translate Chinese subtitles into Indonesian and English.
+    We ranked candidate translations with CometKiwi. In the preliminary shared task evaluation, our system placed third of four for Indonesian and fifth of eight for English.
   links:
     - name: paper
       url: https://aclanthology.org/2026.wmt-main.206/
@@ -30,13 +32,14 @@
 
 - title: "KomdigiUB-8B-Instruct-PRD2"
   date: Dec 2025
+  credit: Model release · Brawijaya University × Komdigi, 2025
   tools: PyTorch, Hugging Face, PEFT, LoRA
   blurb: >-
-    Instruction-tuned the KomdigiUB-8B-Base Indonesian LLM for Indonesian legal compliance and digital-risk monitoring (+2% on IFEval),
-    using synthetic instructions generated with Gemini and filtered by an LLM-as-a-judge. Built with the AI Talent Factory, Brawijaya University × Komdigi.
+    At AI Talent Factory, I built reusable supervised fine-tuning pipelines and instruction-tuned KomdigiUB-8B-Base for Indonesian legal compliance and digital risk monitoring.
+    We generated synthetic instructions with Gemini and filtered them with an LLM judge.
   links:
     - name: model
-      url: https://huggingface.co/aitfindonesia/KomdigiUB-8B-Instruct-PRD2
+      url: https://huggingface.co/aitf-komdigi/KomdigiUB-8B-Instruct-PRD2
   selected: true
 
 - title: "Empirical Comparative Study of Loss Functions for Graph Neural Networks in Fraud Detection"

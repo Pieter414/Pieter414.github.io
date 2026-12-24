@@ -6,20 +6,22 @@ redirect_from:
   - /about.html
 ---
 
-I study **multilingual NLP and multimodal AI**. One question drives my recent work: when a medical AI model answers a question about an X-ray correctly in English, does it still get it right in Indonesian?
+I study **multilingual NLP and multimodal AI**, especially for Indonesian and other underrepresented languages. One question drives my work: why would a model give different answers about the same X-ray in English and Indonesian?
 
-I'm a final-year Computer Science student at [Brawijaya University](https://ub.ac.id) and lead coordinator of research assistants at the [Intelligent System Laboratory](https://labsc.ub.ac.id/). I also work on context-aware subtitle translation and instruction tuning for Indonesian language models.
+I'm a final-year Computer Science student at [Brawijaya University](https://ub.ac.id) and lead coordinator of research assistants at the [Intelligent System Laboratory](https://labsc.ub.ac.id/). My first-author papers cover multilingual radiology questions and context-aware subtitle translation.
 
-Alongside my research, I work part-time as an AI engineer at RAINS, building tools to help teams organize and retrieve company records.
+I want to use **mechanistic interpretability** to study which parts of a language model cause its answer to change when a question is translated.
 
-**I'm especially interested in research opportunities in multilingual NLP and multimodal AI.** I also welcome industry internships in machine learning and data science. [Email me](mailto:pieterchristyan7@gmail.com).
+[CV](/cv/) · [Google Scholar]({{ site.author.googlescholar }}) · [GitHub](https://github.com/{{ site.author.github }}) · [Email](mailto:{{ site.author.email }})
 
 ## Selected Research
 
 {% assign selected = site.data.projects | where: "selected", true %}
 {% include projects.html projects=selected %}
 
-[All projects →](/projects/) · [Publications on Google Scholar →](https://scholar.google.com/citations?user=oSXyhJEAAAAJ)
+[All projects →](/projects/) · [Research notes →](/blog/)
+
+I also work part-time as an AI engineer at RAINS, building tools to organize and retrieve company records. I welcome research opportunities in multilingual AI and industry internships in machine learning and data science. [Email me](mailto:{{ site.author.email }}).
 
 ## Recent News
 

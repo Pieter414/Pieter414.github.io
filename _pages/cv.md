@@ -30,7 +30,7 @@ redirect_from:
 - Co-delivered an n8n AI agentic automation training with Rizal Setya Perdana for the East Java Ministry of Communication and Information Technology.
 
 **AI Researcher & Engineer, PRD Team**, AI Talent Factory Brawijaya University × Komdigi · Aug 2025 – Dec 2025
-- Instruction-tuned KomdigiUB-8B-Base into [KomdigiUB-8B-Instruct-PRD2](https://huggingface.co/aitfindonesia/KomdigiUB-8B-Instruct-PRD2) and built reusable SFT pipelines for Indonesian legal-compliance and digital-risk tasks.
+- Instruction-tuned KomdigiUB-8B-Base into [KomdigiUB-8B-Instruct-PRD2](https://huggingface.co/aitf-komdigi/KomdigiUB-8B-Instruct-PRD2) and built reusable SFT pipelines for Indonesian legal-compliance and digital-risk tasks.
 
 **Data Scientist & Analyst**, Basic Computing Community (BCC) · Apr 2024 – present
 - Built a multi-head MobileNetV2 pipeline for crop disease and nutrient-deficiency recognition (~90% accuracy) in a mobile app.

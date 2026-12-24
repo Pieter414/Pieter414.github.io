@@ -4,8 +4,10 @@ Personal site of Pieter Christy Yan Yudhistira, built on the [Academic Pages](ht
 
 ## Updating
 
-- Bio, interests, news: `_pages/about.md`
-- Projects: add an entry to `_data/projects.yml` (`selected: true` also shows it on the home page)
+- Bio and interests: `_pages/about.md`
+- News: add entries to `_data/news.yml`, newest first.
+- Navigation: edit `_data/navigation.yml`. The Research link targets the Selected Research heading on the home page.
+- Projects: add an entry to `_data/projects.yml`. Set `selected: true` to show it on the home page. An optional `credit` (role and venue) replaces the date in the project listing.
 - CV: `_pages/cv.md`; the PDF download is the Google Drive link at the top
 - Sidebar (bio line, links): `author:` in `_config.yml`
 
