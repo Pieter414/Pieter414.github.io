@@ -30,10 +30,10 @@
     limitation: >-
       The study used one dataset and one translation pipeline. The remaining gap could reflect translation choices, visual reasoning errors or differences in how the models process each language.
     next: When a model switches from “yes” to “no” across languages, where in its computation does the preference change?
-    publication:
-      authors: Pieter Christy Yan Yudhistira, Dzaki Rafif Malik and Novanto Yudistira
-      venue: Accepted at the MMFM-BIOMED Workshop at CVPR 2026
-      pdf: https://arxiv.org/pdf/2606.03693
+  publication:
+    authors: Pieter Christy Yan Yudhistira, Dzaki Rafif Malik and Novanto Yudistira
+    venue: Accepted at the MMFM-BIOMED Workshop at CVPR 2026
+    pdf: https://arxiv.org/pdf/2606.03693
   links:
     - name: paper
       url: https://arxiv.org/abs/2606.03693
@@ -59,14 +59,17 @@
       The other added an episode glossary, sampled at six temperatures and used CometKiwi to rank the candidates without a reference translation.
     analysis: >-
       The organizers evaluated 100 videos per target language. Accuracy and fidelity showed the largest gap to the leading system.
-    limitation: The glossary pipeline supplied 19 Indonesian videos and 20 English videos. Because the pipelines handled different videos, the rankings cannot isolate the effect of the glossary or reranking.
+    pipelines:
+      - {target: Indonesian, history: 81, glossary: 19}
+      - {target: English, history: 80, glossary: 20}
+    limitation: The pipelines handled different videos, so the rankings cannot isolate the effect of the glossary or reranking.
     evidence: https://github.com/rupiah-2027/-rupiah-training-free-video-translation-subtitle/blob/54ae0ecda3f07b3c014b4f2e7f544ae77927fd5c/docs/submission.md
     next: When earlier dialogue and the glossary disagree, which source does the model use to translate a name?
-    publication:
-      authors: Pieter Christy Yan Yudhistira, Sayyidah Fatimah Azzahra, Dzaki Rafif Malik and Tirana Noor Fatyanosa
-      venue: Proceedings of the Eleventh Conference on Machine Translation, 2026, pp. 2623–2630
-      doi: 10.18653/2026.wmt-main.206
-      pdf: https://aclanthology.org/2026.wmt-main.206.pdf
+  publication:
+    authors: Pieter Christy Yan Yudhistira, Sayyidah Fatimah Azzahra, Dzaki Rafif Malik and Tirana Noor Fatyanosa
+    venue: Proceedings of the Eleventh Conference on Machine Translation, 2026, pp. 2623–2630
+    doi: 10.18653/2026.wmt-main.206
+    pdf: https://aclanthology.org/2026.wmt-main.206.pdf
   links:
     - name: paper
       url: https://aclanthology.org/2026.wmt-main.206/
@@ -100,6 +103,10 @@
 
 - title: "Empirical Comparative Study of Loss Functions for Graph Neural Networks in Fraud Detection"
   date: Sep 2026
+  publication:
+    authors: Candra Dewi, Tirana Noor Fatyanosa, Pieter Christy Yan Yudhistira, Irawati Nurmala Sari and Rania Jilan Haniyah
+    venue: ICITACEE 2026
+    doi: 10.1109/ICITACEE71297.2026.11792417
   tools: PyTorch, DGL, NetworkX, Weights & Biases
   blurb: >-
     Lab research funded by a DIPA FILKOM 2025 grant: 7 loss functions compared across 3 multigraph fraud-detection benchmarks.

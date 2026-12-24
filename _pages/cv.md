@@ -7,7 +7,7 @@ redirect_from:
   - /resume
 ---
 
-[Download full CV (PDF)](https://drive.google.com/file/d/1_1xhif3sEh5qImmzlof4JjBKY36rYS9H/view?usp=drive_link) · [Portfolio (PDF)](https://drive.google.com/file/d/17zsKkSxvVckWGslA7l_NA36JnEZNmDAP/view?usp=drive_link)
+[Download full CV (PDF)](https://drive.google.com/file/d/1_1xhif3sEh5qImmzlof4JjBKY36rYS9H/view?usp=drive_link) · [Research portfolio (PDF)]({{ site.portfolio_pdf | relative_url }}) · [Earlier portfolio](https://drive.google.com/file/d/17zsKkSxvVckWGslA7l_NA36JnEZNmDAP/view?usp=drive_link)
 
 ## Education
 
@@ -49,7 +49,7 @@ See my [research portfolio](/research/) for methods, results and my role in each
 
 ## Awards
 
-- 3rd (Indonesian) and 5th (English), WMT26 subtitle translation, 2026
+- WMT26 subtitle translation: 3rd of 4 teams for Indonesian and 5th of 8 for English (preliminary results)
 - Top 20 Finalist, Gemastik 2025: Data Mining
 - 4th place, FIT 2025 Data Science Competition, Satya Wacana Christian University
 - 1st of 5 teams, BCC Data Science Internal Competition 2025
