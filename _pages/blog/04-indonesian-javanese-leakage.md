@@ -6,6 +6,7 @@ series: indonesian-pii
 read_time: true
 reading_words: 1630
 part: 4
+portfolio: true
 note_date: "18 December 2026"
 scope: "Study design. The sentences and counts are fictional. No bilingual validation or detector measurements have been completed for this comparison."
 excerpt: "Match three versions of a message, count new leaks and recoveries, and compare changes across six kinds of personal information."

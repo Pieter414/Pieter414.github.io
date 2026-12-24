@@ -1,3 +1,63 @@
+#main.research-portfolio {
+  max-width: 780px;
+  margin: 2em auto;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  h1 { font-size: clamp(1.8em, 4vw, 2.25em); }
+  h2 { margin: 0 0 0.6em; font-size: 1.4em; }
+  p { margin: 0 0 1em; }
+  ul, ol { padding-left: 1.35em; }
+  li { margin-bottom: 0.5em; }
+  a {
+    color: color-mix(in srgb, var(--global-link-color), var(--global-text-color) 65%);
+    text-underline-offset: 0.15em;
+    &:hover { color: inherit; }
+  }
+
+  nav {
+    margin-top: 1.6em;
+    ol { margin: 0; }
+    li { list-style: decimal; }
+    li::marker { font-weight: bold; }
+    a { text-decoration: underline; }
+  }
+
+  article, section {
+    border-top: 1px solid var(--global-border-color);
+    margin-top: 1.8em;
+    padding-top: 1.6em;
+    scroll-margin-top: 6rem;
+  }
+
+  .study-credit {
+    margin-bottom: 0.4em;
+    font-size: 0.88em;
+    font-weight: bold;
+    opacity: 0.85;
+  }
+
+  .question { font-size: 1.07em; font-style: italic; }
+  .score-note { font-size: 0.88em; }
+
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1.1em;
+    margin: 0;
+  }
+
+  table {
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    caption { text-align: left; padding-bottom: 0.5em; }
+    thead { background: transparent; }
+    td, th:not(:first-child) { text-align: right; white-space: nowrap; }
+    th, td { padding: 0.45em; }
+  }
+}
+
 .notebook {
   --ink: #11646a;
   --wash: #edf6f3;
