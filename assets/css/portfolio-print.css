@@ -1,0 +1,95 @@
+@page {
+  size: A4 portrait;
+  margin: 16mm 17mm 17mm;
+
+  @bottom-left {
+    content: "Pieter Christy Yan Yudhistira   /   Research portfolio";
+    font: 9pt Arial, sans-serif;
+    color: #435568;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt Arial, sans-serif;
+    color: #435568;
+  }
+}
+
+html, body {
+  background: white;
+  /* The sticky header and footer set inline offsets on body. */
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0;
+}
+
+#main.research-portfolio {
+  --ink: #154865;
+  --muted: #364959;
+  --rule: #a3afb7;
+  --global-border-color: var(--rule);
+  --wash: white;
+  color: #18232d;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font: 10.5pt/1.37 Arial, sans-serif;
+  animation: none;
+}
+
+#main.research-portfolio .web-only { display: none !important; }
+#main.research-portfolio .print-only { display: block; }
+#main.research-portfolio article,
+#main.research-portfolio section {
+  margin-top: 9pt;
+  padding-top: 8pt;
+  break-inside: avoid;
+}
+#main.research-portfolio .new-sheet {
+  break-before: page;
+  margin-top: 0;
+  padding-top: 0;
+  border: 0;
+}
+#main.research-portfolio h1 { font-size: 23pt; margin-bottom: 4pt; }
+#main.research-portfolio h2 {
+  font-size: 15pt;
+  margin: 0 0 5pt;
+  color: var(--ink);
+  break-after: avoid;
+}
+#main.research-portfolio p { margin-bottom: 6pt; }
+#main.research-portfolio .question { font-size: 12pt; line-height: 1.35; }
+#main.research-portfolio .eyebrow {
+  font: bold 9pt/1.35 Arial, sans-serif;
+  letter-spacing: normal;
+  margin-bottom: 3pt;
+}
+#main.research-portfolio ul, #main.research-portfolio ol { margin: 0; }
+#main.research-portfolio li { margin-bottom: 4pt; }
+#main.research-portfolio section ol { font-size: 9.5pt; }
+#main.research-portfolio .note-meta,
+#main.research-portfolio .score-note { font-size: 9.5pt; }
+#main.research-portfolio table {
+  font: 10pt/1.35 Arial, sans-serif;
+  margin-bottom: 6pt;
+  break-inside: avoid;
+}
+#main.research-portfolio th, #main.research-portfolio td { padding: 3pt 6pt; }
+#main.research-portfolio .resources { display: block; margin: 0; }
+#main.research-portfolio a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+#main.research-portfolio .resources a.print-url {
+  display: block;
+  font-weight: bold;
+}
+#main .print-url::after {
+  content: "   " attr(href);
+  font-weight: normal;
+  font-size: 9pt;
+}
+#main.research-portfolio li .print-url::after { display: block; }
+#main.research-portfolio section.print-only,
+#main.research-portfolio li a.print-only:not(.print-url) { font-size: 9pt; }

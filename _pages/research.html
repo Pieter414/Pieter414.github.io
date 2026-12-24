@@ -2,17 +2,36 @@
 layout: default
 title: Research Portfolio
 permalink: /research/
+print_stylesheet: /assets/css/portfolio-print.css
 description: "Pieter Christy Yan Yudhistira’s research on Indonesian language models, multilingual radiology questions and context-aware translation."
 ---
 {% assign studies = site.data.projects | where_exp: "project", "project.case_study" %}
 {% assign notes = site.pages | where: "portfolio", true | sort: "part" %}
-<main id="main" class="research-portfolio">
+<main id="main" class="notebook research-portfolio">
   <header>
-    <h1>{{ page.title }}</h1>
-    <p><strong>{{ site.author.name }}</strong> · Computer Science, {{ site.author.employer }}</p>
-    <p>I study how language changes what a model predicts. When a model answers “yes” in English and “iya” in Indonesian, the wording changes but the meaning stays the same. If it answers “tidak,” the meaning flips. How can we tell those cases apart at scale?</p>
-    <p>I’m a final-year undergraduate and lead coordinator of research assistants at the <a href="https://labsc.ub.ac.id/">Intelligent System Laboratory</a>. My work focuses on multilingual evaluation, translation and instruction tuning for Indonesian.</p>
-    <p class="resources">
+    <div class="web-only portfolio-heading">
+      <h1>{{ page.title }}</h1>
+      <div class="export">
+        <a href="{{ site.portfolio_pdf | relative_url }}" download>Download PDF</a>
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+    <p class="web-only"><strong>{{ site.author.name }}</strong> · Computer Science, {{ site.author.employer }}</p>
+    <div class="print-only">
+      <p class="eyebrow">Research portfolio · Multilingual NLP and multimodal AI</p>
+      <h1>{{ site.author.name }}</h1>
+      <p>Computer Science · {{ site.author.employer }} · {{ site.author.location }}<br>
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
+        <a href="{{ site.production_url }}/">{{ site.production_url }}/</a><br>
+        <a href="{{ site.author.googlescholar }}">Google Scholar</a> ·
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a> ·
+        <a href="{{ site.production_url }}/cv/">CV</a>
+      </p>
+      <h2>Research statement</h2>
+    </div>
+    <p>I study how language changes what a model predicts. If a model answers “yes” in English and “iya” in Indonesian, the meaning stays the same. If it answers “tidak,” the meaning flips. How can we tell those cases apart at scale?</p>
+    <p>I’m a final-year undergraduate and lead coordinator of research assistants at the <a href="https://labsc.ub.ac.id/">Intelligent System Laboratory</a>. I work on multilingual evaluation, translation and instruction tuning for Indonesian.</p>
+    <p class="resources web-only">
       <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
       <a href="{{ '/cv/' | relative_url }}">CV</a>
       <a href="{{ site.author.googlescholar }}">Google Scholar</a>
@@ -20,7 +39,7 @@ description: "Pieter Christy Yan Yudhistira’s research on Indonesian language 
     </p>
   </header>
 
-  <nav aria-label="Case studies">
+  <nav aria-label="Case studies" class="web-only">
     <ol>
       {% for project in studies %}
         <li><a href="#{{ project.case_study.id }}">{{ project.case_study.name | escape }}: {{ project.case_study.topic | escape }}</a></li>
@@ -30,46 +49,65 @@ description: "Pieter Christy Yan Yudhistira’s research on Indonesian language 
 
   {% for project in studies %}
     {% assign study = project.case_study %}
-    <article id="{{ study.id }}" aria-labelledby="{{ study.id }}-title">
-      <p class="study-credit">{{ project.credit | escape }}</p>
+    <article id="{{ study.id }}" aria-labelledby="{{ study.id }}-title"{% if forloop.index == 2 %} class="new-sheet"{% endif %}>
+      <p class="eyebrow study-credit">{{ forloop.index | prepend: '0' }} · {{ project.credit | escape }}</p>
       <h2 id="{{ study.id }}-title">{{ study.name | escape }}: {{ study.topic | escape }}</h2>
       <p class="question">{{ study.question | escape }}</p>
       <p><strong>My role.</strong> {{ study.contribution | escape }}</p>
       <p><strong>Method.</strong> {{ study.method | escape }}</p>
       {% if study.scores %}
         <table>
-          <caption>English (EN) and Indonesian (ID) scores and reported gaps, on a 0–100 scale.
-            <a href="{{ study.source }}">Table 3 of the paper</a>
+          <caption>English (EN) and Indonesian (ID) scores out of 100, with the reported gap in points.
+            <a href="{{ study.source }}">Table 3</a>
           </caption>
           <thead>
             <tr><th scope="col">Metric</th><th scope="col">EN</th><th scope="col">ID</th><th scope="col">Gap</th></tr>
           </thead>
           <tbody>
             {% for row in study.scores %}
-              <tr><th scope="row">{{ row.metric }}</th><td>{{ row.en }}</td><td>{{ row.id }}</td><td>{{ row.gap }}</td></tr>
+              <tr>
+                <th scope="row">{{ row.metric }}</th><td>{{ row.en }}</td><td>{{ row.id }}</td>
+                <td><svg viewBox="0 0 30 2" aria-hidden="true"><rect width="{{ row.gap }}" height="2" fill="currentColor"/></svg>{{ row.gap }}</td>
+              </tr>
             {% endfor %}
           </tbody>
         </table>
         <p class="score-note">{{ study.score_note | escape }}</p>
       {% endif %}
-      <p><strong>Outcome.</strong> {{ project.finding | escape }}{% if study.analysis %} {{ study.analysis | escape }}{% endif %}</p>
+      {% if study.pipelines %}
+        <table>
+          <caption>Number of videos per translation pipeline, out of 100 per language.
+            <a href="{{ study.evidence }}">Submission breakdown</a>
+          </caption>
+          <thead><tr><th scope="col">Target</th><th scope="col">History only</th><th scope="col">With glossary</th></tr></thead>
+          <tbody>
+            {% for row in study.pipelines %}
+              <tr>
+                <th scope="row">{{ row.target }}</th>
+                <td><svg viewBox="0 0 100 6" aria-hidden="true"><rect width="{{ row.history }}" height="6" fill="currentColor"/></svg>{{ row.history }}</td>
+                <td><svg viewBox="0 0 100 6" aria-hidden="true"><rect width="{{ row.glossary }}" height="6" fill="currentColor"/></svg>{{ row.glossary }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+      <p class="finding"><strong>Outcome.</strong> {{ project.finding | escape }}{% if study.analysis %} {{ study.analysis | escape }}{% endif %}</p>
       <p><strong>Limitation.</strong> {{ study.limitation | escape }}</p>
       <p><strong>Open question.</strong> {{ study.next | escape }}</p>
       <p class="resources">
         {% for link in project.links %}
-          <a href="{{ link.url }}" aria-label="{{ link.name | capitalize }}: {{ project.title | escape }}">{{ link.name | capitalize }}</a>
+          <a class="print-url" href="{{ link.url }}" aria-label="{{ link.name | capitalize }}: {{ project.title | escape }}">{{ link.name | capitalize }}</a>
         {% endfor %}
-        {% if study.publication %}
-          <a href="{{ study.publication.pdf }}" aria-label="Full paper (PDF): {{ project.title | escape }}">Full paper (PDF)</a>
+        {% if project.publication.pdf %}
+          <a class="web-only" href="{{ project.publication.pdf }}" aria-label="Full paper (PDF): {{ project.title | escape }}">Full paper (PDF)</a>
         {% endif %}
-        {% if study.evidence %}<a href="{{ study.evidence }}">Submission breakdown</a>{% endif %}
       </p>
     </article>
   {% endfor %}
 
-  <section>
+  <section class="new-sheet">
     <h2>Research methods and tools</h2>
-    <p>I use paired comparisons to check which answers change across languages, examine errors by type and test how scoring rules affect the conclusions.</p>
+    <p>I compare paired answers across languages, classify errors and test how scoring rules affect the results.</p>
     <ul>
       {% for project in studies %}
         <li><strong>{{ project.case_study.topic | escape }}:</strong> {{ project.tools | escape }}</li>
@@ -78,27 +116,33 @@ description: "Pieter Christy Yan Yudhistira’s research on Indonesian language 
   </section>
 
   <section>
-    <h2>Selected research notes</h2>
-    <p>These notes explore how to evaluate the removal of personal information from Indonesian and Javanese messages.</p>
+    <h2>Research notes: multilingual privacy</h2>
+    <p class="web-only">How can we tell whether a redaction system protects personal information equally well in Indonesian and Javanese?</p>
     <ul>
       {% for note in notes %}
-        <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a><br>{{ note.scope | escape }}</li>
+        <li>
+          <a class="web-only" href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+          <a class="print-only print-url" href="{{ site.production_url }}{{ note.url }}">{{ note.title | escape }}</a>
+          <span class="note-meta">{{ note.scope | escape }}</span>
+        </li>
       {% endfor %}
     </ul>
-    <a href="{{ '/blog/' | relative_url }}">All research notes →</a>
+    <a class="web-only" href="{{ '/blog/' | relative_url }}">All research notes →</a>
   </section>
 
-  <section>
-    <h2>Next research direction</h2>
-    <p>I want to use <strong>mechanistic interpretability</strong> to investigate why a multilingual model sometimes reverses an answer after translation. I would start with paired English and Indonesian questions, hold the answer format fixed and compare them with paraphrases in the same language.</p>
-    <p>I would then test whether transferring an internal activation between prompts changes the model’s answer. The paraphrases would help distinguish sensitivity to language from sensitivity to wording.</p>
+  <section id="directions">
+    <h2>Current research directions</h2>
+    <p class="eyebrow">Proposed study · Mechanistic interpretability</p>
+    <p class="question">Where in a transformer does translating a question change the preferred answer?</p>
+    <p>I would compare how each layer represents the same concept in English and Indonesian, with a fixed answer format and paraphrases in each language as controls.</p>
+    <p>To test a component’s role, I would replace its activation with the one from the translated prompt and measure the change in the model’s preference between “yes” and “no.”</p>
   </section>
 
   <section>
     <h2>Selected publications</h2>
     <ol>
-      {% for project in studies %}
-        {% assign publication = project.case_study.publication %}
+      {% for project in site.data.projects %}
+        {% assign publication = project.publication %}
         {% if publication %}
           {% assign paper = project.links | where: "name", "paper" | first %}
           <li>
@@ -106,13 +150,25 @@ description: "Pieter Christy Yan Yudhistira’s research on Indonesian language 
             <a href="{{ paper.url }}">{{ project.title | escape }}</a>.
             <em>{{ publication.venue | escape }}</em>.
             {% if publication.doi %}<a href="https://doi.org/{{ publication.doi }}">DOI: {{ publication.doi }}</a>{% endif %}
+            {% unless project.case_study %}<a class="print-only" href="{{ paper.url }}">{{ paper.url }}</a>{% endunless %}
           </li>
         {% endif %}
       {% endfor %}
     </ol>
-    <p class="resources">
+    <p class="resources web-only">
       <a href="{{ site.author.googlescholar }}">All publications on Google Scholar</a>
       <a href="mailto:{{ site.author.email }}">Contact me</a>
     </p>
+  </section>
+  <section class="print-only">
+    <h2>Contact and research links</h2>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
+    <a href="{{ site.production_url }}/research/">{{ site.production_url }}/research/</a><br>
+    <a href="{{ site.production_url }}/cv/">{{ site.production_url }}/cv/</a> ·
+    <a href="{{ site.production_url }}/blog/">{{ site.production_url }}/blog/</a> ·
+    <a href="{{ site.production_url }}/projects/">{{ site.production_url }}/projects/</a><br>
+    <a href="{{ site.author.googlescholar }}">{{ site.author.googlescholar }}</a> ·
+    <a href="https://github.com/{{ site.author.github }}">https://github.com/{{ site.author.github }}</a><br>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">https://www.linkedin.com/in/{{ site.author.linkedin }}/</a>
   </section>
 </main>

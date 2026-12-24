@@ -43,4 +43,16 @@ excerpt: Notes on multilingual NLP, multimodal AI, and how to tell when a model 
       {% include note-list.html notes=standalone %}
     </section>
   {% endif %}
+  <section aria-labelledby="related-research">
+    <h2 id="related-research">Related research</h2>
+    <p>How does switching languages change a model’s answer? My <a href="{{ '/research/' | relative_url }}">research portfolio</a> follows that question through three case studies.</p>
+    <ul>
+      {% for project in site.data.projects %}
+        {% if project.case_study %}
+          <li><a href="{{ '/research/' | relative_url }}#{{ project.case_study.id }}">{{ project.case_study.topic | escape }}</a> · {{ project.case_study.name | escape }}</li>
+        {% endif %}
+      {% endfor %}
+      <li><a href="{{ '/research/' | relative_url }}#directions">Multilingual mechanistic interpretability</a> · Proposed research</li>
+    </ul>
+  </section>
 </main>

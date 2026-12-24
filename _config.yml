@@ -13,7 +13,9 @@ title                    : "Pieter Christy Yan Yudhistira"
 title_separator          : "-"
 name                     : &name "Pieter"
 description              : &description "Pieter Christy Yan Yudhistira studies multilingual NLP and multimodal AI at Brawijaya University, focusing on Indonesian language models, machine translation and cross-lingual evaluation."
-url                      : https://pieter414.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+production_url           : &production_url https://pieter414.github.io # Keep printed links public even when serving locally.
+url                      : *production_url
+portfolio_pdf            : /files/Pieter_Christy_Yan_Yudhistira_Research_Portfolio.pdf
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "Pieter414/Pieter414.github.io"
