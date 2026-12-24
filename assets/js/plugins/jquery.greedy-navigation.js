@@ -83,4 +83,9 @@ $btn.on('click', function () {
   $(this).toggleClass('close');
 });
 
+$nav.on('click', 'a[href]', function () {
+  $hlinks.addClass('hidden');
+  $btn.removeClass('close');
+});
+
 updateNav();

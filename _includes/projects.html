@@ -3,7 +3,10 @@
 <div class="list__item">
 <article class="archive__item">
 <h3 class="archive__item-title">{{ p.title }}</h3>
-<p class="page__meta">{{ p.date }}{% if p.date and p.tools %} · {% endif %}{{ p.tools }}</p>
+<p class="page__meta">
+  {% if p.credit %}<strong>{{ p.credit }}</strong>{% else %}{{ p.date }}{% endif %}
+  {% if p.tools %}{% if p.credit or p.date %} · {% endif %}{{ p.tools }}{% endif %}
+</p>
 <p class="archive__item-excerpt">{{ p.blurb | markdownify | remove: '<p>' | remove: '</p>' }}{% for l in p.links %} <a href="{{ l.url }}">[{{ l.name }}]</a>{% endfor %}</p>
 </article>
 </div>

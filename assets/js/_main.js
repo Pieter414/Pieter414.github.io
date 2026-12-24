@@ -133,8 +133,8 @@ $(document).ready(function () {
     }
   });
 
-  // Init smooth scroll, this needs to be slightly more than then fixed masthead height
-  $("a").smoothScroll({
+  // Masthead links use native fragment scrolling so the target's scroll margin applies.
+  $("a").not("#site-nav a").smoothScroll({
     offset: -scssMastheadHeight,
     preventDefault: false,
   });

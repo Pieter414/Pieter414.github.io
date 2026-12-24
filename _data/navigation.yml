@@ -1,14 +1,17 @@
 # Order of the links in the site header.
 
 main:
-  - title: "Projects"
-    url: /projects/
-
-  - title: "Blog"
-    url: /blog/
+  - title: "Research"
+    url: /#selected-research
 
   - title: "Publications ↗"
     url: https://scholar.google.com/citations?user=oSXyhJEAAAAJ
+
+  - title: "Research Notes"
+    url: /blog/
+
+  - title: "Projects"
+    url: /projects/
 
   - title: "CV"
     url: /cv/
