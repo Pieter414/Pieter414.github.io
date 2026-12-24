@@ -92,7 +92,7 @@
       }
 
       &.current {
-        color: #fff;
+        color: var(--on-primary, white);
         background: var(--global-base-color);
       }
 
@@ -175,7 +175,7 @@
 .greedy-nav {
   position: relative;
   min-width: 250px;
-  background: var(--global-bg-color);
+  background: var(--surface, var(--global-bg-color));
 
   a {
     display: block;
@@ -184,7 +184,7 @@
     color: var(--global-masthead-link-color);
     text-decoration: none;
 
-    &:hover {
+    &:hover, &[aria-current="page"] {
       color: var(--global-masthead-link-color-hover);
     }
   }
@@ -195,11 +195,13 @@
     right: 0;
     padding: 0 0.5rem;
     border: 0;
-    outline: none;
-    background-color: var(--global-base-color);
-    color: #fff;
+    background-color: transparent;
+    color: var(--global-link-color);
     cursor: pointer;
     z-index: 100;
+
+    &:hover { background: var(--global-thead-color); }
+    &:focus-visible { @extend %tab-focus; }
   }
 
   .visible-links {
@@ -255,8 +257,8 @@
         position: absolute;
         left: 0;
         bottom: 0;
-        height: 4px;
-        background: var(--global-border-color);
+        height: 2px;
+        background: var(--global-base-color);
         width: 100%;
         -webkit-transition: $global-transition;
         transition: $global-transition;
@@ -265,7 +267,7 @@
                 transform: scaleX(0); /* hide*/
       }
 
-      &:hover:before {
+      &:hover:before, &[aria-current="page"]:before {
         -webkit-transform: scaleX(1);
             -ms-transform: scaleX(1);
                 transform: scaleX(1); /* reveal*/
@@ -281,7 +283,7 @@
     padding: 5px;
     border: 1px solid var(--global-border-color);
     border-radius: $border-radius;
-    background: #fff;
+    background: var(--surface, var(--global-bg-color));
     box-shadow: 0 0 10px rgba(#000, 0.25);
 
     a {
@@ -289,9 +291,11 @@
       padding: 10px 20px;
       font-size: $type-size-5;
 
+      &[aria-current="page"] { font-weight: bold; }
+
       &:hover {
         color: var(--global-masthead-link-color-hover);
-        background: var(--global-border-color);
+        background: var(--global-thead-color);
       }
     }
 
@@ -316,7 +320,7 @@
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
-      border-color: #fff transparent;
+      border-color: var(--surface, var(--global-bg-color)) transparent;
       display: block;
       z-index: 1;
     }
@@ -358,13 +362,13 @@
     margin-left: -0.5em;
     padding-left: 0.5em;
     padding-right: 0.5em;
-    color: #fff;
+    color: var(--on-primary, white);
     font-weight: bold;
     background: var(--global-base-color);
     border-radius: $border-radius;
 
     &:hover {
-      color: #fff;
+      color: var(--on-primary, white);
     }
   }
 }
@@ -398,13 +402,13 @@
   color: var(--global-text-color-light);
   text-transform: uppercase;
   letter-spacing: 1px;
-  background-color: #fff;
+  background-color: var(--surface, var(--global-bg-color));
   border: 1px solid var(--global-border-color);
   border-radius: $border-radius;
   box-shadow: $box-shadow;
 
   .nav__title {
-    color: #fff;
+    color: var(--on-primary, white);
     font-size: $type-size-6;
     background: var(--global-base-color);
     border-top-left-radius: $border-radius;
@@ -430,7 +434,7 @@
     text-decoration-line: none !important;
 
     &:hover {
-      color: #000;
+      color: var(--on-primary, white);
       background: var(--global-link-color-hover);
     }
   }

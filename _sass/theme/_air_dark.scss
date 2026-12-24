@@ -10,10 +10,8 @@ $light-primary-color        : mix(#000, $primary-color, 50%);
 
 $background                 : #252a34;
 $background-light           : mix(#fff, $background, 20%);
-$background-lighter         : mix(#fff, $background, 90%);
 $text                       : #eaeaea;
 $link                       : mix($primary-color, $text, 40%);
-$link-dark                  : mix(#000, $link, 25%);
 $link-light                 : mix(#fff, $link, 25%);
 $footer                     : mix(#000, $background, 30%);
 
@@ -35,21 +33,24 @@ $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
 /* Dark theme for the site */
-html[data-theme="dark"] {
-    --global-base-color                 : #{$background};
+@media screen {
+  html[data-theme="dark"] {
+    --on-primary                        : #{$background};
+    --global-base-color                 : #{$link};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #{$footer};
     --global-border-color               : #{$light-primary-color};
     --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-primary-color};
-    --global-fig-caption-color          : #{$light-primary-color};
+    --global-code-background-color      : #{$footer};
+    --global-code-text-color            : #{$text};
+    --global-fig-caption-color          : #{$link};
     --global-link-color                 : #{$link};
-    --global-link-color-hover           : #{$link-dark};
+    --global-link-color-hover           : #{$link-light};
     --global-link-color-visited         : #{$link-light};
     --global-masthead-link-color        : #{$text};
-    --global-masthead-link-color-hover  : #{$background-light};
+    --global-masthead-link-color-hover  : #{$link-light};
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #{$light-primary-color};
-    --global-thead-color                : #{$background-lighter};
+    --global-text-color-light           : #{$link};
+    --global-thead-color                : #{mix($primary-color, $background, 12%)};
+  }
 }

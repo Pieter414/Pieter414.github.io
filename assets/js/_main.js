@@ -37,6 +37,7 @@ let setTheme = (theme) => {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
+  $('meta[name="theme-color"]').attr('content', getComputedStyle(document.body).backgroundColor);
 };
 
 // Toggle the theme manually
