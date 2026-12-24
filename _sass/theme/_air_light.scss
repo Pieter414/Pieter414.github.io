@@ -15,7 +15,7 @@ $text                       : #222831;
 $link                       : #393e46;
 $link-dark                  : mix(#000, $link, 25%);
 $link-light                 : mix(#fff, $link, 25%);
-$footer                     : $primary-color;
+$footer                     : $background-lighter;
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
@@ -34,9 +34,9 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme for the site */
+/* Light theme for the site */
 :root {
-    --global-base-color                 : #{$background};
+    --global-base-color                 : #{$link};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #{$footer};
     --global-border-color               : #{$light-primary-color};

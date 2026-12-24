@@ -5,12 +5,12 @@
   @bottom-left {
     content: "Pieter Christy Yan Yudhistira   /   Research portfolio";
     font: 9pt Arial, sans-serif;
-    color: #435568;
+    color: #64748B;
   }
   @bottom-right {
     content: counter(page) " / " counter(pages);
     font: 9pt Arial, sans-serif;
-    color: #435568;
+    color: #64748B;
   }
 }
 
@@ -23,12 +23,8 @@ html, body {
 }
 
 #main.research-portfolio {
-  --ink: #154865;
-  --muted: #364959;
-  --rule: #a3afb7;
-  --global-border-color: var(--rule);
   --wash: white;
-  color: #18232d;
+  color: var(--global-text-color);
   margin: 0;
   padding: 0;
   max-width: none;

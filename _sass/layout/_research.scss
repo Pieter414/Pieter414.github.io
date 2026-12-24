@@ -24,14 +24,14 @@
     font-size: 0.9em;
     button {
       padding: 0.55em 0.8em;
-      background: var(--ink);
-      color: var(--wash);
+      background: var(--primary, var(--ink));
+      color: var(--on-primary, white);
       border: 0;
       border-radius: 5px;
       font: inherit;
       font-weight: bold;
       cursor: pointer;
-      &:hover { text-decoration: underline; }
+      &:hover { background: var(--global-link-color-hover); }
       &:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     }
     .no-js & button { display: none; }
@@ -76,7 +76,7 @@
       float: left;
       width: 9em;
       margin: 0.5em 0.6em 0 0;
-      color: var(--ink);
+      color: var(--primary, var(--ink));
     }
     @media screen and (max-width: 44em) {
       svg { width: 5em; }
@@ -96,19 +96,12 @@
 }
 
 .notebook {
-  --ink: #11646a;
-  --wash: #edf6f3;
-  --muted: #516369;
-  --rule: #bdcfcc;
+  --ink: var(--global-link-color);
+  --wash: var(--global-thead-color);
+  --muted: var(--global-text-color-light);
+  --rule: var(--global-border-color);
   line-height: 1.65;
   overflow-wrap: anywhere;
-
-  html[data-theme="dark"] & {
-    --ink: #90ded3;
-    --wash: #1d3337;
-    --muted: #b4c8ce;
-    --rule: #53676c;
-  }
 
   h1, h2, h3 {
     font-family: Georgia, "Times New Roman", serif;
@@ -123,7 +116,6 @@
   }
 
   a {
-    color: var(--ink);
     text-underline-offset: 0.18em;
   }
 
@@ -177,12 +169,12 @@
       display: inline-block;
       margin-top: 1.1em;
       padding: 0.55em 1em;
-      background: var(--ink);
-      color: var(--wash);
+      background: var(--primary, var(--ink));
+      color: var(--on-primary, white);
       border-radius: 6px;
       text-decoration: none;
       font-weight: bold;
-      &:hover { text-decoration: underline; }
+      &:hover { background: var(--global-link-color-hover); }
     }
 
     @media (max-width: 46em) {
@@ -267,8 +259,8 @@
       border-radius: 50%;
       &:hover { background: var(--wash); }
       &[aria-current] {
-        background: var(--ink);
-        color: var(--wash);
+        background: var(--primary, var(--ink));
+        color: var(--on-primary, white);
         font-weight: bold;
       }
     }
