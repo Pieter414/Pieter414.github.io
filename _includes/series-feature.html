@@ -1,0 +1,24 @@
+{% assign collection_page = include.series %}
+<div class="feature">
+  <div>
+    <p class="eyebrow">{% if collection_page.published == false %}Draft · {% endif %}{{ collection_page.topic | escape }} · {{ include.parts.size }} {% if include.parts.size == 1 %}article{% else %}articles{% endif %}</p>
+    {% if include.landing %}
+      <h1>{{ collection_page.title | escape }}</h1>
+    {% else %}
+      <h2 id="{{ collection_page.series }}-title">{{ collection_page.title | escape }}</h2>
+    {% endif %}
+    <p>{{ collection_page.excerpt | escape }}</p>
+    {% if include.landing %}
+      {% if include.parts.size > 0 %}
+        <a class="start" href="{{ include.parts.first.url | relative_url }}">Start reading →</a>
+      {% endif %}
+    {% else %}
+      <a class="start" href="{{ collection_page.url | relative_url }}" aria-label="Explore series: {{ collection_page.title | escape }}">Explore series →</a>
+    {% endif %}
+  </div>
+  {% if collection_page.cover_include %}
+    {% include {{ collection_page.cover_include }} %}
+  {% elsif collection_page.cover %}
+    <img src="{{ collection_page.cover | relative_url }}" alt="{{ collection_page.alt | escape }}">
+  {% endif %}
+</div>

@@ -6,7 +6,7 @@ series: indonesian-pii
 read_time: true
 reading_words: 1488
 part: 3
-note_date: "18 December 2026"
+note_date: "2026-12-18"
 scope: "Methods draft. Independent human review is pending. The worked example uses invented decisions."
 excerpt: "Two hypothetical judges achieve the same accuracy with very different consequences for the messages they approve."
 ---

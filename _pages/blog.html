@@ -11,30 +11,20 @@ excerpt: Notes on multilingual NLP, multimodal AI, and how to tell when a model 
     <p>{{ page.excerpt }}</p>
   </header>
 
-  {% for series in site.data.series %}
-    {% assign parts = notes | where: "series", series.id | sort: "part" %}
+  {% assign collections = site.pages | where: "layout", "research-series" | sort: "order" %}
+  {% for series in collections %}
+    {% assign parts = notes | where: "series", series.series %}
     {% if parts.size == 0 %}{% continue %}{% endif %}
-    <section id="{{ series.id }}" aria-labelledby="{{ series.id }}-title">
-      {% if series.featured %}
-        <div class="feature">
-          <div>
-            <p class="eyebrow">Featured series · {{ parts.size }} {% if parts.size == 1 %}article{% else %}articles{% endif %}</p>
-            <h2 id="{{ series.id }}-title">{{ series.title | escape }}</h2>
-            <p>{{ series.description | escape }}</p>
-            <a class="start" href="{{ parts.first.url | relative_url }}">Start reading →</a>
-          </div>
-          {% if series.cover %}
-            <img src="{{ series.cover | relative_url }}" alt="{{ series.alt | escape }}">
-          {% endif %}
-        </div>
-        <p class="eyebrow">Explore the series</p>
-      {% else %}
-        <h2 id="{{ series.id }}-title">{{ series.title | escape }}</h2>
-        <p>{{ series.description | escape }}</p>
-      {% endif %}
-      {% include note-list.html notes=parts numbered=true %}
+    <section id="{{ series.series }}" aria-labelledby="{{ series.series }}-title">
+      {% include series-feature.html series=series parts=parts %}
     </section>
   {% endfor %}
+
+  {% assign recent = notes | sort: "note_date" | reverse | slice: 0, 3 %}
+  <section aria-labelledby="latest">
+    <h2 id="latest">Latest articles</h2>
+    {% include note-list.html notes=recent show_series=true %}
+  </section>
 
   {% assign standalone = notes | where_exp: "note", "note.series == nil" | sort: "url" | reverse %}
   {% if standalone.size > 0 %}

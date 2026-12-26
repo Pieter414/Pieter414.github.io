@@ -2,7 +2,7 @@
 layout: default
 ---
 {% if page.series %}
-  {% assign series = site.data.series | where: "id", page.series | first %}
+  {% assign series = site.pages | where: "layout", "research-series" | where: "series", page.series | first %}
   {% assign parts = site.pages | where: "layout", "research-note" | where: "series", page.series | sort: "part" %}
 {% endif %}
 <main id="main" class="notebook research-note">
@@ -10,14 +10,14 @@ layout: default
     <header>
       <a href="{{ '/blog/' | relative_url }}">← Research Notebook</a>
       {% if series %}
-        <p class="eyebrow">{{ series.title | escape }} · Part {{ page.part }} of {{ parts.size }}</p>
+        <p class="eyebrow"><a href="{{ series.url | relative_url }}">{{ series.title | escape }}</a>{% if parts.size > 1 %} · Part {{ page.part }} of {{ parts.size }}{% endif %}</p>
       {% endif %}
       <h1>{{ page.title | escape }}</h1>
       <p class="note-meta">
-        {% if page.published == false %}Draft · {% endif %}{{ site.title | escape }} · {{ page.note_date }} · {% include read-time.html %}
+        {% if page.published == false %}Draft · {% endif %}{{ site.title | escape }} · {{ page.note_date | date: "%-d %B %Y" }} · {% include read-time.html %}
       </p>
     </header>
-    {% if series %}
+    {% if series and parts.size > 1 %}
       <nav class="part-links" aria-label="Articles in this series">
         {% for note in parts %}
           {% if note.url == page.url %}

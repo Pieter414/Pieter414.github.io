@@ -6,7 +6,7 @@ series: indonesian-pii
 read_time: true
 reading_words: 1631
 part: 2
-note_date: "18 December 2026"
+note_date: "2026-12-18"
 scope: "Methods draft. All Indonesian examples are invented."
 excerpt: "A rewrite preserves every name and sends the flowers to the wrong person. Follow each mention through the final edit."
 ---

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign parts = site.pages | where: "layout", "research-note" | where: "series", page.series | sort: "part" %}
+<main id="main" class="notebook research-blog">
+  <a href="{{ '/blog/' | relative_url }}">← Research Notebook</a>
+  <header>
+    {% include series-feature.html series=page parts=parts landing=true %}
+  </header>
+  <section aria-labelledby="articles">
+    <h2 id="articles">In this series</h2>
+    {% assign numbered = false %}
+    {% if parts.size > 1 %}{% assign numbered = true %}{% endif %}
+    {% include note-list.html notes=parts numbered=numbered %}
+  </section>
+</main>

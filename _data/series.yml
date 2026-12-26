@@ -1,6 +1,0 @@
-- id: indonesian-pii
-  title: What survives PII redaction?
-  description: A parcel goes missing. What can a support analyst learn about the delivery without learning who sent the message? Follow the evidence through examples in Indonesian and Javanese.
-  cover: /images/blog/redaction.svg
-  alt: "In a fictional Indonesian delivery message, the redactor hides the phone number but leaves the name Budi visible."
-  featured: true
