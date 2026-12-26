@@ -5,10 +5,14 @@
         <span class="part-number">{% if post.part < 10 %}0{% endif %}{{ post.part }}</span>
       {% endif %}
       <article>
+        {% if include.show_series and post.series %}
+          {% assign parent_series = collections | where: "series", post.series | first %}
+          <p class="eyebrow">{{ parent_series.title | escape }}</p>
+        {% endif %}
         <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
         <p>{{ post.excerpt | escape }}</p>
         <p class="note-meta">
-          {% if post.published == false %}Draft · {% endif %}{{ post.note_date }} · {% include read-time.html %}
+          {% if post.published == false %}Draft · {% endif %}{{ post.note_date | date: "%-d %B %Y" }} · {% include read-time.html %}
         </p>
       </article>
     </li>

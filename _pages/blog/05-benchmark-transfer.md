@@ -7,7 +7,7 @@ read_time: true
 reading_words: 1663
 part: 5
 portfolio: true
-note_date: "18 December 2026"
+note_date: "2026-12-18"
 scope: "Methods draft. The worked example uses hypothetical counts. Transfer from IndoPII-Bench has not been measured."
 excerpt: "A worked example shows how the mix of names and phone numbers can reverse a comparison."
 ---

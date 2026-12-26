@@ -135,6 +135,15 @@
     font-size: 15px;
     color: var(--muted);
   }
+
+  .score-chart {
+    display: block;
+    width: 100%;
+    background: var(--surface);
+    fill: var(--global-text-color);
+    font: 16px $sans-serif;
+    border-radius: 10px;
+  }
 }
 
 #main.research-blog {
@@ -143,7 +152,8 @@
   font-size: 17px;
 
   p { margin: 0; }
-  header p { color: var(--muted); }
+  header > p { color: var(--muted); }
+  header .feature { margin-top: 1.25em; }
   section {
     margin-top: 2em;
     scroll-margin-top: 5rem;
@@ -158,12 +168,12 @@
     background: var(--wash);
     border-radius: 14px;
 
-    h2 {
+    h1, h2 {
       margin: 0.4em 0;
       font-size: clamp(28px, 3.6vw, 36px);
     }
 
-    img { width: 46%; }
+    img, .score-chart { width: 46%; flex-shrink: 0; }
 
     .start {
       display: inline-block;
@@ -180,7 +190,7 @@
     @media (max-width: 46em) {
       flex-direction: column-reverse;
       gap: 1.3em;
-      img { width: 100%; max-width: 380px; }
+      img, .score-chart { width: 100%; max-width: 380px; }
     }
   }
 
@@ -271,6 +281,16 @@
     border-left: 3px solid var(--ink);
     padding: 0.8em 1em;
     font-size: 16px;
+  }
+
+  details {
+    margin: 2em 0;
+    padding: 0.8em 1em;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+
+    summary { cursor: pointer; color: var(--ink); font-weight: bold; }
+    &[open] summary { margin-bottom: 1em; }
   }
 
   :not(pre) > code {
