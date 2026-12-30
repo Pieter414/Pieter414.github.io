@@ -4,20 +4,19 @@ title: What happens when a sentiment model can’t say “neutral”?
 permalink: /blog/when-neutral-changes-the-winner/
 series: indonesian-sentiment
 part: 1
-note_date: "2026-12-26"
-published: false
+note_date: "2026-12-30"
 read_time: true
 scope: Early findings · Exploratory comparison on two public Indonesian sentiment tests
 excerpt: NusaBERT led on IndoLEM when neutral counted as a miss. IndoBERTweet led when I required a positive or negative answer. What changed?
 ---
 
-I scored two Indonesian sentiment models on 1,011 sentences from IndoLEM. **NusaBERT** led when the models could say *neutral* and the test counted that as a miss. **IndoBERTweet** led when I required *positive* or *negative*.
+I ranked seven Indonesian sentiment models on the same 1,011 sentences from IndoLEM. **NusaBERT** had the highest average score when the models could say *neutral* and the test counted that as a miss. **IndoBERTweet** led when I required *positive* or *negative*.
 
 I got both results from the same saved predictions. Only the rule for choosing an answer changed.
 
 ## The answer in second place
 
-I fine-tuned [IndoBERTweet](https://aclanthology.org/2021.emnlp-main.833/) and [NusaBERT](https://aclanthology.org/2025.sealp-1.2/) on the same Indonesian examples from [SmSA](https://aclanthology.org/2020.aacl-main.85/). SmSA has three labels: positive, negative and neutral. The [IndoLEM](https://aclanthology.org/2020.coling-main.66/) sentiment test has only positive and negative.
+I fine-tuned all seven models, including [IndoBERTweet](https://aclanthology.org/2021.emnlp-main.833/) and [NusaBERT](https://aclanthology.org/2025.sealp-1.2/), on the same [SmSA](https://aclanthology.org/2020.aacl-main.85/) examples. SmSA has three labels: positive, negative and neutral. The [IndoLEM](https://aclanthology.org/2020.coling-main.66/) sentiment test has only positive and negative.
 
 Here's an example I made up. Suppose the test labels this sentence negative:
 
@@ -32,9 +31,9 @@ Imagine the model gives **neutral 0.50**, **negative 0.35** and **positive 0.15*
 
 Now swap the last two scores. The model still says neutral under the first rule. Under the second, it picks positive and still gets the sentence wrong. The runner-up matters.
 
-## The lead switched in all three runs
+## IndoBERTweet overtook NusaBERT in all three runs
 
-I picked this pair after looking at the rankings, so this is an exploratory finding. I used one test split, IndoLEM's official fold 0, which mixes tweets and hotel reviews.
+I chose both scoring rules before evaluating the models. I picked these two models for a closer look after seeing the rankings, so the comparison is exploratory. I used one test split, IndoLEM's official fold 0, which mixes tweets and hotel reviews.
 
 These scores average three training runs. The metric, macro-F1, gives equal weight to performance on positive and negative sentences. Higher is better.
 
@@ -59,9 +58,16 @@ I counted decisions across three runs, so the same sentence can appear three tim
 
 ## Did the lead switch on product reviews?
 
-I tried both rules on all 5,400 Indonesian product reviews in [PRDECT-ID v1](https://doi.org/10.17632/574v66hf2v.1). Here the rule rarely came into play. IndoBERTweet picked neutral on 2.69% of decisions and NusaBERT on 3.60%.
+[Syafika and colleagues](https://jurnalmahasiswa.com/index.php/jriin/article/view/4611) had already compared both rules on 5,305 product reviews after removing duplicates from PRDECT-ID. Their linear support vector machine stayed ahead of logistic regression under both rules.
 
-NusaBERT had the higher average under both rules. Both leads were smaller than the variation across training runs. I'd treat them as noise. I wouldn't use either test to pick a winner for new comments.
+I used all 5,400 reviews in [PRDECT-ID v1](https://doi.org/10.17632/574v66hf2v.1). Here the rule rarely came into play. IndoBERTweet picked neutral on 2.69% of decisions and NusaBERT on 3.60%.
+
+| Model | Neutral allowed | Forced choice |
+| --- | ---: | ---: |
+| IndoBERTweet | 0.9443 | 0.9546 |
+| NusaBERT | 0.9482 | 0.9615 |
+
+The pair switched order in just one run (seed 13). NusaBERT had the higher average under both rules, but both leads were smaller than the variation across training runs. I’d treat those differences as noise. The comparison is inconclusive.
 
 ## What I'll put next to a score
 
@@ -76,7 +82,7 @@ Here's the line I'd want to see next to a benchmark result:
 <details markdown="1">
 <summary>How I checked the comparison</summary>
 
-I calculated macro-F1 separately for training seeds 13, 37 and 71. The gap below is **IndoBERTweet minus NusaBERT**. A positive gap favors IndoBERTweet. I calculated gaps before rounding the scores.
+I chose each model’s learning rate and stopping epoch on the SmSA validation split, then trained it again with seeds 13, 37 and 71. I calculated macro-F1 separately for each run. The gap below is **IndoBERTweet minus NusaBERT**. A positive gap favors IndoBERTweet. I calculated gaps before rounding the scores.
 
 | Test and rule | Mean gap | 95% interval | Seed SD |
 | --- | ---: | ---: | ---: |
@@ -98,6 +104,8 @@ The gap (ensemble minus Large) was −0.0245 [−0.0424, −0.0066] with neutral
 </details>
 
 ## Sources and credit
+
+I used the [IndoNLU release of SmSA](https://aclanthology.org/2020.aacl-main.85/), which credits [Purwarianti and Crisdayanti](https://arxiv.org/abs/2009.05720) for the source corpus.
 
 The model and dataset papers linked above describe the resources. The scores here come from my own comparisons. [Mæhlum and colleagues](https://aclanthology.org/2024.cl4health-1.2/) also restricted the available answers to positive and negative in a binary evaluation. My question was whether that choice could change the order of two models on the same Indonesian test.
 
